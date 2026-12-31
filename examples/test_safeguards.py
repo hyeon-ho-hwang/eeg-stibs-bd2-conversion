@@ -46,6 +46,21 @@ class Safeguards(unittest.TestCase):
         with self.assertRaises(ValueError):
             engine._validate_features(pd.DataFrame({"SubjectID": [1, 2]}), ["SubjectID"])
 
+    def test_manifest_matches_oof_units(self):
+        y = np.array([0] * 4 + [1] * 4)
+        a, b = np.array([0, 1, 4, 5]), np.array([2, 3, 6, 7])
+        unique = np.array([f"unit_{k}" for k in (7, 2, 5, 1, 4, 8, 6, 3)])
+        repeated = np.repeat(unique[:4], 2)
+        for groups, level in [(None, "row"), (unique, "row"), (unique, "group"),
+                              (repeated, "row"), (repeated, "group")]:
+            manifest = engine.build_outer_split_manifest(
+                y=y, groups=groups, outer_splits=[(b, a), (a, b)],
+                metric_level=level, outer_splits_per_repeat=2,
+            )
+            oof = engine._prepare_eval_units(y, groups, level)["row_to_unit"]
+            for row, test in zip(manifest.itertuples(), (a, b)):
+                self.assertEqual(row.test_unit_ids.split(";"), list(pd.unique(oof[test])))
+
     def test_repeated_measures(self):
         groups = np.repeat(np.arange(18), [1, 2, 3] * 6)
         y = groups % 2

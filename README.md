@@ -2,7 +2,7 @@
 
 Research implementation of selected methods from the following article.
 
-> **Hwang, H.-H.**, Kim, S., & Kim, J. S. (2026). Machine learning-based prediction of bipolar II disorder conversion in major depressive disorder using spatiotemporal EEG analysis: a 3-year prospective cohort study. *International Journal of Bipolar Disorders*. [https://doi.org/10.1186/s40345-026-00448-4](https://doi.org/10.1186/s40345-026-00448-4)
+> **Hwang, H.-H.**, Kim, S., & Kim, J. S. (2026). Machine learning-based prediction of bipolar II disorder conversion in major depressive disorder using spatiotemporal EEG analysis: a 3-year prospective cohort study. *International Journal of Bipolar Disorders*. Published online 19 November 2026 (article in press). [https://doi.org/10.1186/s40345-026-00448-4](https://doi.org/10.1186/s40345-026-00448-4)
 
 ## Scope and data handling
 

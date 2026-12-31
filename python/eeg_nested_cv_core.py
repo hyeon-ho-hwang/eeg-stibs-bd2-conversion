@@ -3212,7 +3212,11 @@ def build_outer_split_manifest(
             })
         else:
             y_te = y[te]
-            test_ids = [str(x) for x in te]
+            # Match the run-local unit IDs used in the OOF prediction table.
+            if groups_arr is not None and not _is_group_aware(groups_arr):
+                test_ids = [str(x) for x in groups_arr[te]]
+            else:
+                test_ids = [str(x) for x in te]
             rows.append({
                 "split_index": int(i),
                 "repeat": rep_i,
