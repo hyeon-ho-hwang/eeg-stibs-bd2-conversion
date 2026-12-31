@@ -5,6 +5,8 @@ type: software
 authors:
   - family-names: Hwang
     given-names: Hyeon-Ho
+    orcid: "https://orcid.org/0009-0006-3563-3782"
+repository-code: "https://github.com/hyeon-ho-hwang/eeg-stibs-bd2-conversion"
 license: MIT
 preferred-citation:
   type: article

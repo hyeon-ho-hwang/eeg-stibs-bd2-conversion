@@ -12,7 +12,7 @@ For research only. The examples generate synthetic data. No clinical data, model
 
 Validated with CPython 3.12.10 on Windows. In a fresh virtual environment, run these commands from the project root. The pins reflect the validation environment and may differ from the original study.
 
-```
+```bash
 python -m pip install -r requirements.txt
 python -m pip check
 python examples/demo_synthetic.py
