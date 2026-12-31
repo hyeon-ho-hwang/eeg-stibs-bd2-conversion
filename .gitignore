@@ -1,0 +1,37 @@
+# Restrict untracked files to source, citations and documentation.
+*
+!*/
+!*.m
+!*.py
+!*.md
+!LICENSE
+!CITATION.cff
+!requirements.txt
+
+# Exclude hidden files and directories even if their names end in a permitted extension.
+.*
+!.gitignore
+
+# Exclude private and generated trees even when they contain source files.
+[Dd]ata/
+[Rr]aw*/
+[Pp]rivate/
+[Rr]esources/
+[Oo]utput*/
+[Rr]esult*/
+[Ff]igures/
+[Ll]ogs/
+[Bb]ackup*/
+[Tt]mp/
+[Tt]emp/
+[Cc]ache/
+.env*/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/

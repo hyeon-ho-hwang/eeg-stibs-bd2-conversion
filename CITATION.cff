@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the associated publication when referencing this software."
+title: "Spatiotemporal EEG Analysis (STIBS/braSTIBS) and Nested Cross-Validation for Predicting Bipolar II Conversion"
+type: software
+authors:
+  - family-names: Hwang
+    given-names: Hyeon-Ho
+license: MIT
+preferred-citation:
+  type: article
+  title: "Machine learning-based prediction of bipolar II disorder conversion in major depressive disorder using spatiotemporal EEG analysis: a 3-year prospective cohort study"
+  authors:
+    - family-names: Hwang
+      given-names: Hyeon-Ho
+    - family-names: Kim
+      given-names: Sungkean
+    - family-names: Kim
+      given-names: Ji Sun
+  journal: "International Journal of Bipolar Disorders"
+  year: 2026
+  doi: "10.1186/s40345-026-00448-4"
