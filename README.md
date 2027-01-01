@@ -65,6 +65,7 @@ The study used Python 3.11. Hyperparameter ranges, stage-specific random seeds a
 
 ## Interpretation and safeguards
 
+- Fold and seed summaries report sample standard deviations only when at least two values are finite. Undefined values appear as blank cells in the exported workbooks.
 - Use an empty output directory per analysis and prespecified numeric predictors only. Exclude identifiers, follow-up outcomes and label-derived measures. Do not screen predictors or participants using group differences before cross-validation.
 - A participant key keeps all repeated records in the same inner and outer partitions. Imputation, scaling, selection, resampling and tuning use training data. Calibration maximizes Youden's J on inner validation scores. Incomplete candidates are discarded. Failed calibration or an entirely failed search stops the analysis.
 - Repeated out-of-fold scores are averaged per participant. Majority voting assigns ties to the positive class. Decision-function scores are transformed margins and should not be interpreted as probabilities. RBF-SVM probability calibration and MLP early stopping are disabled to avoid internal row-wise holdouts after resampling. Bootstrap intervals condition on the predictions and require at least 50 valid replicates. They omit uncertainty from refitting.

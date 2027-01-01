@@ -1468,7 +1468,7 @@ def _t_based_seed_interval(values: np.ndarray, alpha: float = 0.05) -> Tuple[flo
         return float("nan"), float("nan"), float("nan"), float("nan"), 0
 
     mean_v = float(np.mean(vals))
-    sd_v = float(np.std(vals, ddof=1)) if n > 1 else 0.0
+    sd_v = float(np.std(vals, ddof=1)) if n > 1 else float("nan")
     if n < 2:
         return mean_v, sd_v, float("nan"), float("nan"), n
 
@@ -2800,7 +2800,7 @@ def build_evaluation_summary_row(
             return float("nan")
         values = fold_df[col].astype(float).values
         values = values[np.isfinite(values)]
-        return float(np.std(values, ddof=1)) if values.size > 1 else 0.0
+        return float(np.std(values, ddof=1)) if values.size > 1 else float("nan")
 
     row: Dict[str, Any] = {}
     row.update(identifier_fields)
@@ -3261,8 +3261,10 @@ def compute_effect_size_vs_chance(fold_df: pd.DataFrame) -> pd.DataFrame:
                 continue
             diff = vals - float(chance)
             mean_diff = float(np.mean(diff))
-            sd_diff = float(np.std(diff, ddof=1)) if n > 1 else 0.0
-            if sd_diff > 1e-12:
+            sd_diff = float(np.std(diff, ddof=1)) if n > 1 else float("nan")
+            if n < 2:
+                cohen_d = float("nan")
+            elif sd_diff > 1e-12:
                 cohen_d = float(mean_diff / sd_diff)
             elif mean_diff > 0:
                 cohen_d = float("inf")
@@ -3328,8 +3330,10 @@ def compute_model_comparison_stats(fold_df: pd.DataFrame, *, primary_metric: str
             continue
         diff = x - y
         mean_diff = float(np.mean(diff))
-        sd_diff = float(np.std(diff, ddof=1)) if n > 1 else 0.0
-        if sd_diff > 1e-12:
+        sd_diff = float(np.std(diff, ddof=1)) if n > 1 else float("nan")
+        if n < 2:
+            cohen_dz = float("nan")
+        elif sd_diff > 1e-12:
             cohen_dz = float(mean_diff / sd_diff)
         elif mean_diff > 0:
             cohen_dz = float("inf")

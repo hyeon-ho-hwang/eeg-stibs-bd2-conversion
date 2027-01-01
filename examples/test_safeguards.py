@@ -76,6 +76,35 @@ class Safeguards(unittest.TestCase):
         shuffled = engine._permute_labels_with_seed(y, groups, seed=7)
         self.assertTrue(all(len(set(shuffled[groups == i])) == 1 for i in set(groups)))
 
+    def test_sample_sd_needs_two_finite_values(self):
+        import warnings
+        res = {"y_unit": np.array([0, 1]), "oof_pred": np.array([0, 0]),
+               "oof_score": np.array([.1, .2]), "pooled_auc": 1.0}
+        for values in ([np.nan, np.nan], [0.7, np.nan], [0.7, 0.7], [0.4, 0.8]):
+            valid = np.array(values)[np.isfinite(values)]
+            expected = np.std(valid, ddof=1) if len(valid) >= 2 else np.nan
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", RuntimeWarning)
+                row = engine.build_evaluation_summary_row(
+                    identifier_fields={}, fold_df=pd.DataFrame({"precision": values}),
+                    res=res, primary_metric="roc_auc", threshold_mode="youden",
+                    metric_level="row", group_score_agg="mean", n_boot=0, seed=42,
+                )
+                seed_summary = engine._t_based_seed_interval(values)
+            np.testing.assert_allclose(row["sd_precision"], expected, equal_nan=True)
+            np.testing.assert_allclose(seed_summary[1], expected, equal_nan=True)
+            np.testing.assert_allclose(row["mean_precision"], valid.mean() if len(valid) else np.nan,
+                                       equal_nan=True)
+
+    def test_one_valid_contrast_has_no_sample_sd_or_effect_size(self):
+        folds = pd.DataFrame({"model": ["A", "A", "B", "B"], "split_index": [0, 1, 0, 1],
+                              "fold_within_repeat": [0, 1, 0, 1], "auc": [.8, np.nan, .6, .7]})
+        effect = engine.compute_effect_size_vs_chance(folds).iloc[0]
+        pair = engine.compute_model_comparison_stats(folds, primary_metric="roc_auc",
+                                                     best_model="A").iloc[0]
+        self.assertTrue(np.isnan(effect.sd_diff) and np.isnan(effect.cohen_d))
+        self.assertTrue(np.isnan(pair.sd_difference) and np.isnan(pair.cohen_dz))
+
     def test_calibration(self):
         y = [0, 0, 1, 1]
         self.assertAlmostEqual(engine.choose_threshold_youden(y, [.6, .7, .4, .3]), .3)
