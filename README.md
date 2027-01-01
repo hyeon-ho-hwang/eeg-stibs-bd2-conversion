@@ -59,6 +59,8 @@ python python/eeg_nested_cv_core.py --input ../private/data/features/stibs_ml_m4
 
 For the benchmark in [Supplementary Methods S1.7–S1.9](https://link.springer.com/article/10.1186/s40345-026-00448-4), replace `--models mlp --selector kbest_mi --sampler smote` with `--study-benchmark --random-state 42 --scoring roc_auc --threshold-mode youden` in the command above. Choose a new output directory. This preset sets 11 classifiers × 6 selectors × 6 samplers (396 combinations) including XGBoost and excluding QDA and random undersampling. It overrides custom model and combination lists. The evaluation and search budgets still come from the command line. A failed search stops the benchmark. Investigate the failed folds before proceeding.
 
+With 396 screened combinations and 1,000 permutations, the smallest attainable Bonferroni-adjusted p-value is 396/1,001 (about 0.396). An adjusted p-value below 0.05 requires at least 7,920 permutations even with zero exceedances. This lower bound concerns resolution alone. Prespecify a permutation budget appropriate for the required precision and distinguish this benchmark from a single prespecified configuration.
+
 The study used Python 3.11. Hyperparameter ranges, stage-specific random seeds and details of the autocorrelation adjustment may differ from the original analysis. In particular, the XGBoost positive-class weight grid `[1, 2, 4, 8]` is an implementation choice. Fixed combinations are ranked by pooled AUC, higher mean fold AUC and lower fold AUC SD. Subsequent fitting uses the leading combination. Fold comparisons use the within-repeat split count for the corrected resampled variance.
 
 ## Interpretation and safeguards
